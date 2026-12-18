@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept: Thurston County Courts, redesigned (unofficial)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="An unofficial redesign concept by David Lund. Not affiliated with Thurston County.">
+<style>
+  :root {
+    --navy: #003058; --navy-2: #0b3f6e; --green: #008048; --green-dark: #00663a;
+    --mist: #d6dfe4; --paper: #f5f7f9; --ink: #14212e; --muted: #4a5866; --line: #d3dbe2;
+    --warn: #fff4d6; --warn-line: #e8c463;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: Inter, "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--paper); font-size: 17px; line-height: 1.5; }
+  a { color: var(--green-dark); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  .skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; background: #fff; padding: 8px 12px; z-index: 9; }
+  :focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; }
+
+  .concept { background: #1d1d1d; color: #fff; font-size: 13px; text-align: center; padding: 7px 12px; letter-spacing: .02em; }
+  .concept strong { color: #ffd166; }
+
+  header.top { background: var(--navy); color: #fff; }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+  .brand { color: #fff; text-decoration: none; line-height: 1.15; }
+  .brand b { display: block; font-size: 21px; letter-spacing: -.01em; }
+  .brand span { font-size: 14px; color: #b9cadb; }
+  .top-links { display: flex; gap: 6px; align-items: center; }
+  .pill { color: #fff; text-decoration: none; border: 1.5px solid rgba(255,255,255,.55); border-radius: 999px; padding: 6px 13px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+
+  .notice { background: var(--mist); font-size: 14.5px; }
+  .notice .wrap { padding-block: 9px; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .notice b { color: var(--navy); }
+
+  .hero { background: var(--navy); color: #fff; padding: 34px 0 40px; border-top: 1px solid rgba(255,255,255,.12); }
+  .hero h1 { font-size: clamp(30px, 6vw, 46px); line-height: 1.08; margin: 0 0 10px; letter-spacing: -.02em; }
+  .hero p { margin: 0 0 22px; color: #d4e0eb; max-width: 60ch; font-size: 18px; }
+  .search { display: flex; gap: 8px; background: #fff; border-radius: 12px; padding: 6px; max-width: 720px; }
+  .search input { flex: 1; min-width: 0; border: 0; font: inherit; font-size: 17px; padding: 12px 12px; color: var(--ink); background: transparent; }
+  .search input:focus { outline: none; }
+  .search:focus-within { box-shadow: 0 0 0 3px #f2b705; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--green); color: #fff; border: 0; border-radius: 9px; font: inherit; font-weight: 700; padding: 12px 18px; text-decoration: none; cursor: pointer; min-height: 48px; }
+  .btn:hover { background: var(--green-dark); }
+  .btn.ghost { background: #fff; color: var(--navy); border: 2px solid var(--navy); }
+  .hint { font-size: 14px; color: #b9cadb; margin-top: 10px; }
+
+  section { padding: 38px 0; }
+  h2 { font-size: clamp(24px, 4vw, 30px); margin: 0 0 6px; letter-spacing: -.01em; color: var(--navy); }
+  .sub { color: var(--muted); margin: 0 0 22px; }
+
+  .tasks { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  .task { display: flex; gap: 14px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px; text-decoration: none; color: var(--ink); min-height: 92px; transition: border-color .15s, box-shadow .15s; }
+  .task:hover { border-color: var(--green); box-shadow: 0 4px 14px rgba(0,48,88,.08); }
+  .ic { flex: none; width: 42px; height: 42px; border-radius: 10px; background: #e4f2ea; color: var(--green-dark); display: grid; place-items: center; }
+  .ic svg { width: 22px; height: 22px; }
+  .task b { display: block; font-size: 17px; color: var(--navy); }
+  .task small { display: block; color: var(--muted); font-size: 14.5px; line-height: 1.4; margin-top: 2px; }
+
+  .two { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; align-items: start; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+
+  .q { margin: 0 0 8px; font-weight: 700; color: var(--navy); }
+  .choices { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .choice { font: inherit; font-size: 15.5px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 9px 15px; cursor: pointer; min-height: 44px; }
+  .choice[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .answer { border-left: 5px solid var(--green); background: #f0f8f3; border-radius: 0 10px 10px 0; padding: 16px 18px; }
+  .answer h3 { margin: 0 0 4px; font-size: 20px; color: var(--navy); }
+  .answer p { margin: 4px 0; }
+  .answer .meta { color: var(--muted); font-size: 15px; }
+  .answer .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .answer .btn { min-height: 44px; padding: 10px 15px; font-size: 15.5px; }
+
+  .result { border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-top: 12px; background: #fff; }
+  .result .when { font-weight: 800; color: var(--navy); font-size: 18px; }
+  .tag { display: inline-block; font-size: 13px; font-weight: 700; background: #e4f2ea; color: var(--green-dark); border-radius: 6px; padding: 2px 8px; margin-right: 6px; }
+  .tag.blue { background: #e3ecf5; color: var(--navy); }
+  .plain { margin: 8px 0 0; color: var(--ink); }
+  .plain em { font-style: normal; color: var(--muted); }
+  .result .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .result .btn { min-height: 44px; padding: 9px 14px; font-size: 15px; }
+  .fake { font-size: 13px; color: var(--muted); margin-top: 10px; }
+
+  .gloss { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+  .term { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .term b { color: var(--navy); }
+  .term p { margin: 4px 0 0; color: var(--muted); font-size: 15.5px; }
+
+  .courts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .court h3 { margin: 0 0 4px; color: var(--navy); font-size: 19px; }
+  .court p { margin: 4px 0; font-size: 15.5px; color: var(--muted); }
+  .court .handles { color: var(--ink); }
+
+  .help { background: var(--navy); color: #fff; }
+  .help h2 { color: #fff; }
+  .help .sub { color: #c9d7e4; }
+  .help .tasks .task { background: var(--navy-2); border-color: rgba(255,255,255,.15); color: #fff; }
+  .help .task b { color: #fff; } .help .task small { color: #c9d7e4; }
+  .help .ic { background: rgba(255,255,255,.12); color: #fff; }
+
+  footer { padding: 26px 0 40px; font-size: 14px; color: var(--muted); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+
+  @media (max-width: 860px) { .two, .courts { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) {
+    body { font-size: 16.5px; }
+    .top-links .pill.hide-sm { display: none; }
+    .search { flex-direction: column; }
+    .search .btn { width: 100%; }
+    section { padding: 28px 0; }
+    .tasks { grid-template-columns: 1fr; gap: 10px; }
+    .task { min-height: 0; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="concept"><strong>Unofficial concept by David Lund.</strong> Not a Thurston County website and not affiliated with the county. The search is a demo, and every name and case detail is made up.</div>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#" onclick="return false" aria-disabled="true"><b>Thurston County Courts</b><span>A redesign concept · not the official site</span></a>
+  <nav class="top-links" aria-label="Language and help">
+    <a class="pill" href="#" onclick="return false" aria-disabled="true" lang="es">Español</a>
+    <a class="pill hide-sm" href="#help">Get help</a>
+  </nav>
+</div></header>
+
+<div class="notice" role="note"><div class="wrap">
+  <span><b>Open today:</b> 9 a.m. to 4 p.m., closed noon to 1</span>
+  <span><b>Scam warning:</b> the court never asks for payment by phone or text.</span>
+</div></div>
+
+<main id="main">
+<div class="hero"><div class="wrap">
+  <h1>Find your court date, join your hearing, or get help.</h1>
+  <p>One place for every Thurston County court. Search by your name or case number. You don't need to know which court you're in.</p>
+  <form class="search" role="search" onsubmit="event.preventDefault(); document.getElementById('date').scrollIntoView({behavior:'smooth'});">
+    <label for="who" class="skip">Your name or case number</label>
+    <input id="who" type="search" placeholder="Demo: type anything" autocomplete="off">
+    <button class="btn" type="submit">Find my court date</button>
+  </form>
+  <p class="hint">Demo only: any search shows the same made-up sample. In this concept, it would show every upcoming hearing in Superior and District Court, not just today's.</p>
+</div></div>
+
+<section><div class="wrap">
+  <h2>What do you need to do?</h2>
+  <p class="sub">Start with what's going on. We'll send you to the right court.</p>
+  <div class="tasks">
+    <a class="task" href="#date"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>Find my court date</b><small>Every upcoming hearing, with time and courtroom</small></span></a>
+    <a class="task" href="#date"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg></span><span><b>Join my hearing online</b><small>One button, the right Zoom room</small></span></a>
+    <a class="task" href="#" onclick="return false" aria-disabled="true"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5"/></svg></span><span><b>Respond to a ticket or pay a fine</b><small>Pay, ask for a hearing, or request a deferral</small></span></a>
+    <a class="task" href="#finder" data-pick="evict"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9H3z"/><path d="M10 20v-6h4v6"/></svg></span><span><b>I'm being evicted</b><small>Landlord and tenant cases, and free legal help</small></span></a>
+    <a class="task" href="#finder" data-pick="family"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 20c0-2.5 1.5-4.5 4-4.5s4 2 4 4.5"/></svg></span><span><b>Divorce, custody or child support</b><small>Family law forms and how to file</small></span></a>
+    <a class="task" href="#finder" data-pick="protect"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span><span><b>Get a protection order</b><small>Domestic violence, stalking, harassment</small></span></a>
+    <a class="task" href="#" onclick="return false" aria-disabled="true"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span><span><b>I got a jury summons</b><small>Check in, ask to reschedule, parking</small></span></a>
+    <a class="task" href="#" onclick="return false" aria-disabled="true"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></svg></span><span><b>Get court records</b><small>Look up a case or order copies</small></span></a>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap two">
+  <div class="card" id="finder">
+    <h2>Which court is my case in?</h2>
+    <p class="sub">Pick the closest match.</p>
+    <p class="q" id="qlabel">My case is about…</p>
+    <div class="choices" role="group" aria-labelledby="qlabel">
+      <button class="choice" type="button" data-c="misd" aria-pressed="true">A misdemeanor or DUI</button>
+      <button class="choice" type="button" data-c="felony" aria-pressed="false">A felony</button>
+      <button class="choice" type="button" data-c="ticket" aria-pressed="false">A traffic ticket</button>
+      <button class="choice" type="button" data-c="evict" aria-pressed="false">An eviction</button>
+      <button class="choice" type="button" data-c="family" aria-pressed="false">Divorce or custody</button>
+      <button class="choice" type="button" data-c="protect" aria-pressed="false">A protection order</button>
+      <button class="choice" type="button" data-c="small" aria-pressed="false">Small claims (under $10,000)</button>
+      <button class="choice" type="button" data-c="city" aria-pressed="false">A ticket or charge from Olympia or Tumwater police</button>
+    </div>
+    <div class="answer" id="answer" aria-live="polite"></div>
+  </div>
+
+  <div class="card" id="date">
+    <h2>Your upcoming hearings</h2>
+    <p class="sub">Sample result for a search by name.</p>
+    <div class="result">
+      <div class="when">Tue, Jan 5 · 9:00 a.m.</div>
+      <div><span class="tag">District Court</span><span class="tag blue">Courtroom 3</span><span class="tag blue">In person or Zoom</span></div>
+      <p class="plain"><b>Pretrial hearing.</b> <em>A check-in before trial. Your lawyer and the prosecutor tell the judge where the case stands. You must attend.</em></p>
+      <div class="row">
+        <a class="btn" href="#" onclick="return false" aria-disabled="true">Join on Zoom</a>
+        <a class="btn ghost" href="#" onclick="return false" aria-disabled="true">Add to my calendar</a>
+        <a class="btn ghost" href="#" onclick="return false" aria-disabled="true">Text me reminders</a>
+      </div>
+    </div>
+    <div class="result">
+      <div class="when">Fri, Feb 12 · 9:00 a.m.</div>
+      <div><span class="tag">District Court</span><span class="tag blue">Courtroom 4</span><span class="tag blue">In person</span></div>
+      <p class="plain"><b>Trial.</b> <em>Plan for the whole day. Bring any papers the court sent you.</em></p>
+      <div class="row">
+        <a class="btn ghost" href="#" onclick="return false" aria-disabled="true">Directions and parking</a>
+        <a class="btn ghost" href="#" onclick="return false" aria-disabled="true">Ask for an interpreter</a>
+      </div>
+    </div>
+    <p class="fake">Case 6Z0000000 · STATE v. SAMPLE, JORDAN (made-up example)</p>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2>Court words, in plain English</h2>
+  <p class="sub">Every calendar and notice links its terms here.</p>
+  <div class="gloss">
+    <div class="term"><b>Arraignment</b><p>Your first hearing. You hear the charges and say guilty or not guilty.</p></div>
+    <div class="term"><b>Unlawful detainer</b><p>An eviction case. Your landlord is asking the court to make you move out.</p></div>
+    <div class="term"><b>Warrant quash</b><p>A hearing to cancel a warrant, often after a missed court date. Come in before you're picked up.</p></div>
+    <div class="term"><b>Failure to comply</b><p>The court says a condition wasn't met, like a payment or a class.</p></div>
+    <div class="term"><b>Dissolution</b><p>A divorce. Includes dividing property and parenting plans.</p></div>
+    <div class="term"><b>Dispositive motion</b><p>A request asking the judge to decide the whole case without a trial.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2>The courts at a glance</h2>
+  <p class="sub">Different courts, one front door.</p>
+  <div class="courts">
+    <div class="card court"><h3>District Court</h3><p class="handles">Misdemeanors, DUIs, traffic tickets, small claims, civil cases up to $100,000, anti-harassment orders, name changes</p><p>2000 Lakeridge Dr. SW, Building 3, Olympia · 360-786-5450</p></div>
+    <div class="card court"><h3>Superior Court, Main Campus</h3><p class="handles">Felonies, larger civil cases, evictions, appeals</p><p>2000 Lakeridge Dr. SW, Olympia</p></div>
+    <div class="card court"><h3>Family &amp; Juvenile Court</h3><p class="handles">Divorce, custody, child support, protection orders, adoption, guardianship, juvenile cases</p><p>2801 32nd Ave. SW, Tumwater</p></div>
+  </div>
+</div></section>
+
+<section class="help" id="help"><div class="wrap">
+  <h2>Get help</h2>
+  <p class="sub">You don't have to figure this out alone.</p>
+  <div class="tasks">
+    <a class="task" href="#" onclick="return false" aria-disabled="true"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 1 1-3-6.2L21 4v5h-5"/></svg></span><span><b>Chat with court staff</b><small>Weekdays during open hours</small></span></a>
+    <a class="task" href="#" onclick="return false" aria-disabled="true"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 4-9 4-9-4z"/><path d="M5 9v6c0 2 3 4 7 4s7-2 7-4V9"/></svg></span><span><b>Free legal help</b><small>Eviction defense, family law clinics, public defense</small></span></a>
+    <a class="task" href="#" onclick="return false" aria-disabled="true"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 12h10M4 19h7"/><path d="M17 15l4 4-4 4"/></svg></span><span><b>Interpreters and accommodations</b><small>Free. Ask as early as you can.</small></span></a>
+    <a class="task" href="#" onclick="return false" aria-disabled="true"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/></svg></span><span><b>Forms, with instructions</b><small>Filled-in examples for the common ones</small></span></a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>Unofficial redesign concept by David Lund, for discussion. Not affiliated with Thurston County. For real court information, use the county’s official website.</span>
+  <a href="#" onclick="return false" aria-disabled="true">Accessibility</a><a href="#" onclick="return false" aria-disabled="true">Public records</a><a href="#" onclick="return false" aria-disabled="true">Contact</a>
+</div></footer>
+
+<script>
+var A = {
+  misd: ['District Court', 'Most misdemeanor and gross misdemeanor charges from the Sheriff and State Patrol, plus DUIs. Some Lacey city cases are heard here too.', '2000 Lakeridge Dr. SW, Building 3, Olympia'],
+  felony: ['Superior Court, Main Campus', 'All felony charges in Thurston County.', '2000 Lakeridge Dr. SW, Olympia'],
+  ticket: ['District Court', 'Traffic and other infractions. You can pay, ask for a hearing or ask for a deferral online without coming in.', '2000 Lakeridge Dr. SW, Building 3, Olympia'],
+  evict: ['Superior Court', 'Eviction cases (called "unlawful detainer") are heard Fridays. If you got eviction papers, you may qualify for a free lawyer. Ask right away.', 'Hearings on Friday mornings, in person or on Zoom'],
+  family: ['Family & Juvenile Court', 'Divorce, legal separation, parenting plans, child support and changes to existing orders.', '2801 32nd Ave. SW, Tumwater'],
+  protect: ['Family & Juvenile Court or District Court', 'Domestic violence and most protection orders go to Family & Juvenile Court. Anti-harassment orders can also be filed in District Court. Staff will help you pick.', 'You can file any weekday. Ask about a same-day temporary order.'],
+  small: ['District Court', 'Small claims up to $10,000. No lawyers needed, and the forms are short.', '2000 Lakeridge Dr. SW, Building 3, Olympia'],
+  city: ['Your city\u2019s municipal court', 'Olympia and Tumwater have their own courts for city tickets and misdemeanors. This site links straight to them so you don\u2019t have to search.', 'Check the court name on your ticket or notice']
+};
+function show(c) {
+  document.querySelectorAll('.choice').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.c === c)); });
+  var a = A[c];
+  document.getElementById('answer').innerHTML = '<p class="meta">Your case is most likely in</p><h3>' + a[0] + '</h3><p>' + a[1] + '</p><p class="meta">' + a[2] + '</p>' +
+    '<div class="row"><a class="btn" href="#date">Find my court date</a><a class="btn ghost" href="#" onclick="return false" aria-disabled="true">Forms for this</a><a class="btn ghost" href="#help">Free legal help</a></div>';
+}
+document.querySelectorAll('.choice').forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.c); }); });
+document.querySelectorAll('[data-pick]').forEach(function (l) { l.addEventListener('click', function () { show(l.dataset.pick); }); });
+show('misd');
+</script>
+</body>
+</html>
